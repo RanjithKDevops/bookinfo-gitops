@@ -1,0 +1,7 @@
+NAME                              READY   STATUS    RESTARTS   AGE   IP              NODE                                          NOMINATED NODE   READINESS GATES
+details-v1-8688f4f99d-k26gr       1/1     Running   0          52m   172.31.41.9     ip-172-31-40-85.eu-north-1.compute.internal   <none>           <none>
+productpage-v1-59df588d8d-877zh   1/1     Running   0          52m   172.31.37.198   ip-172-31-40-85.eu-north-1.compute.internal   <none>           <none>
+ratings-v1-7547959dcd-425tl       1/1     Running   0          52m   172.31.43.68    ip-172-31-40-85.eu-north-1.compute.internal   <none>           <none>
+reviews-v1-775b77f78-8q757        1/1     Running   0          52m   172.31.24.84    ip-172-31-31-40.eu-north-1.compute.internal   <none>           <none>
+reviews-v2-695577db78-h8nt4       1/1     Running   0          52m   172.31.42.118   ip-172-31-40-85.eu-north-1.compute.internal   <none>           <none>
+reviews-v3-79d5b448db-vrw24       1/1     Running   0          52m   172.31.15.82    ip-172-31-0-148.eu-north-1.compute.internal   <none>           <none>

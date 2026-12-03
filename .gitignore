@@ -1,0 +1,8 @@
+*accessKeys*
+*.pem
+*.key
+.aws/
+__pycache__/
+*.pyc
+.DS_Store
+istio-1.32.0/

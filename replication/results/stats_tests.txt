@@ -1,0 +1,46 @@
+Statistical comparison of P99 inter-service latency, mesh off vs mesh on
+Percentiles recomputed from unrounded per-request samples, ramp-up excluded.
+
+--- 100 concurrent users --------------------------------------------
+baseline P99 (ms): [2328.4, 10275.8, 9682.0]
+Istio    P99 (ms): [3007.5, 2283.0, 2214.0]
+baseline mean 7428.7 ms (sd 4427.0)
+Istio    mean 2501.5 ms (sd 439.6)
+absolute overhead  -4927.2 ms
+relative overhead  -66.3 %
+Welch t-test:      t = -1.918, p = 0.19262
+Mann-Whitney U:    U = 1.0, p = 0.20000
+Cohen's d:         -1.57
+95% CI on overhead: [-15776.3, 5921.8] ms
+exceeds 10 ms threshold: not demonstrated
+
+--- 250 concurrent users --------------------------------------------
+baseline P99 (ms): [15724.0, 15263.6, 15567.8]
+Istio    P99 (ms): [4977.7, 5013.0, 5187.0]
+baseline mean 15518.5 ms (sd 234.1)
+Istio    mean 5059.2 ms (sd 112.0)
+absolute overhead  -10459.2 ms
+relative overhead  -67.4 %
+Welch t-test:      t = -69.794, p = 0.00001
+Mann-Whitney U:    U = 0.0, p = 0.10000
+Cohen's d:         -56.99
+95% CI on overhead: [-10948.6, -9969.9] ms
+exceeds 10 ms threshold: not demonstrated
+
+--- 500 concurrent users --------------------------------------------
+baseline P99 (ms): [20568.8, 19945.0, 18081.4]
+Istio    P99 (ms): [10268.1, 9217.6]
+baseline mean 19531.7 ms (sd 1294.2)
+Istio    mean 9742.9 ms (sd 742.8)
+absolute overhead  -9788.9 ms
+relative overhead  -50.1 %
+Welch t-test:      t = -10.718, p = 0.00174
+Mann-Whitney U:    U = 0.0, p = 0.20000
+Cohen's d:         -9.28
+95% CI on overhead: [-12695.6, -6882.2] ms
+exceeds 10 ms threshold: not demonstrated
+
+Throughput (requests/second, steady state)
+ 100 users: baseline    86.0  Istio    75.8  change -11.9 %
+ 250 users: baseline    87.8  Istio    79.3  change -9.6 %
+ 500 users: baseline    86.3  Istio    77.0  change -10.7 %

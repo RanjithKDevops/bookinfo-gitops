@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/productpage,"gaierror(-3, 'Temporary failure in name resolution')",1,2026-12-02T18:35:06Z,2026-12-02T18:35:06Z

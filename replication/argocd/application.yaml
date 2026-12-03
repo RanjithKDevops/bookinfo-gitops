@@ -1,0 +1,302 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  creationTimestamp: "2026-11-27T17:12:17Z"
+  generation: 2451
+  name: bookinfo
+  namespace: argocd
+  resourceVersion: "1748209"
+  uid: 9c02be2d-2322-47f2-a509-715564157cb3
+spec:
+  destination:
+    namespace: default
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: .
+    repoURL: https://github.com/RanjithKDevops/bookinfo-gitops.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-12-02T19:39:32Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-11-27T17:12:19Z"
+    deployedAt: "2026-11-27T17:12:20Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: fecfdb7ccfb56d62d631fc751603843cb337f008
+    source:
+      path: .
+      repoURL: https://github.com/RanjithKDevops/bookinfo-gitops.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-11-27T17:12:20Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        prune: true
+        revision: fecfdb7ccfb56d62d631fc751603843cb337f008
+        source:
+          path: .
+          repoURL: https://github.com/RanjithKDevops/bookinfo-gitops.git
+          targetRevision: HEAD
+    phase: Succeeded
+    startedAt: "2026-11-27T17:12:19Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/bookinfo-details created
+        name: bookinfo-details
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/bookinfo-ratings created
+        name: bookinfo-ratings
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/bookinfo-productpage created
+        name: bookinfo-productpage
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/bookinfo-reviews created
+        name: bookinfo-reviews
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/details created
+        name: details
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/productpage created
+        name: productpage
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/reviews created
+        name: reviews
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/ratings created
+        name: ratings
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-reviews-v3:1.19.1
+        kind: Deployment
+        message: deployment.apps/reviews-v3 created
+        name: reviews-v3
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-details-v1:1.19.1
+        kind: Deployment
+        message: deployment.apps/details-v1 created
+        name: details-v1
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-reviews-v2:1.19.1
+        kind: Deployment
+        message: deployment.apps/reviews-v2 created
+        name: reviews-v2
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-ratings-v1:1.19.1
+        kind: Deployment
+        message: deployment.apps/ratings-v1 created
+        name: ratings-v1
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-productpage-v1:1.19.1
+        kind: Deployment
+        message: deployment.apps/productpage-v1 created
+        name: productpage-v1
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/istio/examples-bookinfo-reviews-v1:1.19.1
+        kind: Deployment
+        message: deployment.apps/reviews-v1 created
+        name: reviews-v1
+        namespace: default
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: fecfdb7ccfb56d62d631fc751603843cb337f008
+      source:
+        path: .
+        repoURL: https://github.com/RanjithKDevops/bookinfo-gitops.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-03T00:31:56Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: Service
+    name: details
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: Service
+    name: productpage
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: Service
+    name: ratings
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: Service
+    name: reviews
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: bookinfo-details
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: bookinfo-productpage
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: bookinfo-ratings
+    namespace: default
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: bookinfo-reviews
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: details-v1
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: productpage-v1
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: ratings-v1
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: reviews-v1
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: reviews-v2
+    namespace: default
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: reviews-v3
+    namespace: default
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Directory
+  summary:
+    images:
+    - docker.io/istio/examples-bookinfo-details-v1:1.19.1
+    - docker.io/istio/examples-bookinfo-productpage-v1:1.19.1
+    - docker.io/istio/examples-bookinfo-ratings-v1:1.19.1
+    - docker.io/istio/examples-bookinfo-reviews-v1:1.19.1
+    - docker.io/istio/examples-bookinfo-reviews-v2:1.19.1
+    - docker.io/istio/examples-bookinfo-reviews-v3:1.19.1
+    - docker.io/istio/proxyv2:1.32.0
+  sync:
+    comparedTo:
+      destination:
+        namespace: default
+        server: https://kubernetes.default.svc
+      source:
+        path: .
+        repoURL: https://github.com/RanjithKDevops/bookinfo-gitops.git
+        targetRevision: HEAD
+    revision: fecfdb7ccfb56d62d631fc751603843cb337f008
+    status: Synced

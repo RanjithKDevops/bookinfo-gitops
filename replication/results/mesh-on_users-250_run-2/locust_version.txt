@@ -1,0 +1,1 @@
+locust 2.48.0 from /opt/venv/lib/python3.14/site-packages/locust (Python 3.14.10)

@@ -1,0 +1,20 @@
+timestamp: 2026-12-02T18:27:37Z
+kubectl version:
+Client Version: v1.37.3
+Kustomize Version: v5.8.1
+Server Version: v1.37.1-eks-91f89a9
+istioctl version:
+client version: 1.32.0
+control plane version: 1.32.0
+data plane version: 1.32.0 (8 proxies)
+nodes:
+NAME                                          STATUS   ROLES    AGE    VERSION               INTERNAL-IP    EXTERNAL-IP     OS-IMAGE                        KERNEL-VERSION                            CONTAINER-RUNTIME
+ip-172-31-0-148.eu-north-1.compute.internal   Ready    <none>   5d1h   v1.37.1-eks-9adbfea   172.31.0.148   13.48.126.69    Amazon Linux 2023.12.20261118   6.18.62-127.179.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+ip-172-31-31-40.eu-north-1.compute.internal   Ready    <none>   5d1h   v1.37.1-eks-9adbfea   172.31.31.40   13.63.166.194   Amazon Linux 2023.12.20261118   6.18.62-127.179.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+ip-172-31-40-85.eu-north-1.compute.internal   Ready    <none>   5d1h   v1.37.1-eks-9adbfea   172.31.40.85   13.62.101.36    Amazon Linux 2023.12.20261118   6.18.62-127.179.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+argocd apps:
+NAME       SYNC STATUS   HEALTH STATUS
+bookinfo   Synced        Healthy
+config: users=[100 250 500] repeats=3 spawn=10/s
+        ramp_pad=30s steady=120s run_time=150s
+        target=http://productpage.default.svc.cluster.local:9080 image=locustio/locust:latest

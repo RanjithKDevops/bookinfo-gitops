@@ -1,0 +1,1 @@
+kubectl top unavailable; use Grafana for generator CPU
