@@ -1,0 +1,15 @@
+# yamllint rules for this repository, used by .github/workflows/validate.yml.
+# Kept under .github/ (not the repository root) so ArgoCD, which syncs the
+# root directory, never tries to apply it.
+extends: relaxed
+
+rules:
+  # The upstream Bookinfo manifest and the exported live objects have long
+  # lines (licence header, kubectl output); do not fail on them.
+  line-length: disable
+  # Exported objects use kubectl's indentation for sequences.
+  indentation:
+    spaces: 2
+    indent-sequences: whatever
+  truthy:
+    check-keys: false

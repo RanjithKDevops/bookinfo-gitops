@@ -1,0 +1,61 @@
+# Lint and validate the YAML in this repository on every push and pull request.
+#
+# Read-only: this workflow never talks to a cluster and never deploys
+# anything. Deployment is ArgoCD's job alone. ArgoCD only syncs YAML in the
+# repository root, so files under .github/ are never applied to the cluster.
+name: Validate YAML
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      KUBECONFORM_VERSION: v0.6.7
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint all YAML with yamllint
+        run: |
+          pip install --quiet yamllint
+          yamllint -c .github/yamllint.yml -s .
+
+      - name: Install kubeconform
+        run: |
+          curl -sSL -o /tmp/kubeconform.tgz \
+            "https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}/kubeconform-linux-amd64.tar.gz"
+          tar -xzf /tmp/kubeconform.tgz -C /tmp kubeconform
+
+      - name: Validate Kubernetes manifests against the API schemas
+        # application.yaml is an ArgoCD custom resource with no bundled
+        # schema, so only the core Kubernetes manifests are checked here.
+        run: |
+          /tmp/kubeconform -strict -summary \
+            bookinfo.yaml \
+            replication/istio/mesh-config.yaml
+
+      - name: Guard what ArgoCD will deploy
+        # The ArgoCD Application syncs every YAML/JSON file in the repository
+        # root. Fail if anything other than bookinfo.yaml appears there, so a
+        # stray file cannot be deployed to the cluster by accident.
+        run: |
+          extra=$(find . -maxdepth 1 -type f \
+                    \( -name '*.yaml' -o -name '*.yml' -o -name '*.json' \) \
+                    ! -name 'bookinfo.yaml' -printf '%f\n')
+          if [ -n "$extra" ]; then
+            echo "Unexpected manifest(s) in the repository root, which ArgoCD would deploy:"
+            echo "$extra"
+            exit 1
+          fi
+          echo "Only bookinfo.yaml is in the ArgoCD sync path."
