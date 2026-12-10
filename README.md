@@ -1,5 +1,7 @@
 # Istio Service Mesh Latency under GitOps — Replication Package
 
+[![Validate YAML](https://github.com/RanjithKDevops/bookinfo-gitops/actions/workflows/validate.yml/badge.svg)](https://github.com/RanjithKDevops/bookinfo-gitops/actions/workflows/validate.yml)
+
 MSc research project, Ranjith Kanna Nepolean (25124862), National College of
 Ireland, 2026. Supervisor: Sai Emani.
 
@@ -25,6 +27,15 @@ the worst request far faster, most plausibly because Envoy's least-request load
 balancing removes the stragglers that kube-proxy's random endpoint selection
 produces under saturation.
 
+## Documentation
+
+| Page | What it covers |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Components, request path, how ArgoCD syncs this repository |
+| [docs/setup.md](docs/setup.md) | Building the EKS, ArgoCD, observability and Istio environment |
+| [docs/load-test-method.md](docs/load-test-method.md) | Experimental design, running the matrix, analysis |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | Known failures and their fixes |
+
 ## Layout
 
     bookinfo.yaml                    Bookinfo manifests, reconciled by ArgoCD
@@ -35,6 +46,12 @@ produces under saturation.
       load-testing/run_experiment.sh Drives the full 2 x 3 x 3 matrix
       analysis/analyse.py            Percentiles, significance tests, figures
       results/                       Raw samples, summaries, figures
+    docs/                            Setup, method and troubleshooting guides
+    .github/                         YAML lint and validation workflow (CI only)
+
+Only `bookinfo.yaml` is deployed. The ArgoCD Application syncs the repository
+root without recursion, so nothing in `replication/`, `docs/` or `.github/`
+reaches the cluster.
 
 ## Reproducing
 
@@ -44,12 +61,21 @@ produces under saturation.
     kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
     kubectl apply -f replication/argocd/application.yaml
     kubectl create namespace monitoring
+    helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+    helm repo add jaegertracing https://jaegertracing.github.io/helm-charts
+    helm repo update
     helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack -n monitoring
     helm install jaeger jaegertracing/jaeger -n monitoring
     kubectl apply -f replication/istio/mesh-config.yaml
     istioctl install --set profile=demo -y
     cd replication/load-testing && ./run_experiment.sh     # ~70 min, unattended
-    python3 ../analysis/analyse.py --results ../../results
+    pip install pandas numpy scipy matplotlib
+    python3 ../analysis/analyse.py --results results
+
+`run_experiment.sh` writes its `results/` folder into the directory it is run
+from, so the analysis step points at that folder. The full walk-through, with
+expected output at each step, is in [docs/setup.md](docs/setup.md) and
+[docs/load-test-method.md](docs/load-test-method.md).
 
 ## Two traps worth knowing
 
@@ -82,4 +108,4 @@ recomputes all percentiles from those.
 ## Licence
 
 Bookinfo is distributed by the Istio project under Apache 2.0. Code here is
-released under the same licence.
+released under the same licence; see [LICENSE](LICENSE).
