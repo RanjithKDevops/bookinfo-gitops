@@ -1,3 +1,14 @@
+# Istio mesh configuration (the "istio" ConfigMap in istio-system).
+#
+# Exported from the live cluster after `istioctl install --set profile=demo`.
+# The settings that matter for this research are under data.mesh:
+#   - defaultConfig.tracing.sampling: 100.0  -> trace every request
+#   - defaultConfig.tracing.zipkin.address   -> Jaeger collector in "monitoring"
+#   - accessLogFile: /dev/stdout             -> Envoy access logs on the sidecar
+# Everything else is the demo-profile default. Server-set metadata (uid,
+# resourceVersion, creationTimestamp) is ignored when applied.
+#
+# Not synced by ArgoCD. Apply by hand:  kubectl apply -f replication/istio/mesh-config.yaml
 apiVersion: v1
 data:
   mesh: |-
