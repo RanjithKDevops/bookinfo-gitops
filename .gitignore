@@ -6,3 +6,24 @@ __pycache__/
 *.pyc
 .DS_Store
 istio-1.32.0/
+
+# Python virtual environments and tooling caches
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Local cluster credentials; never commit these
+kubeconfig
+*.kubeconfig
+.env
+
+# Editor and OS clutter
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+
+# Scratch results from local smoke tests (the committed results/ tree is kept)
+replication/load-testing/results/
