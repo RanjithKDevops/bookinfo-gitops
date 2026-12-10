@@ -13,6 +13,20 @@
 #   limitations under the License.
 
 ##################################################################################################
+# GitOps note (bookinfo-gitops)
+#
+# This is the upstream Istio Bookinfo manifest, unchanged apart from comments.
+# It is the only file ArgoCD deploys from this repository: the Application in
+# replication/argocd/application.yaml syncs the repository root (path: .,
+# no recurse) into the "default" namespace with auto-sync, prune and self-heal.
+#
+# Do not edit these resources by hand in the cluster. Self-heal will revert
+# the change. Commit to this file instead. To toggle the Istio sidecar, label
+# the namespace and delete the pods (see docs/architecture.md); do not use
+# `kubectl rollout restart`, which ArgoCD treats as drift.
+##################################################################################################
+
+##################################################################################################
 # This file defines the services, service accounts, and deployments for the Bookinfo sample.
 #
 # To apply all 4 Bookinfo services, their corresponding service accounts, and deployments:
