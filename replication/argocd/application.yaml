@@ -1,3 +1,15 @@
+# ArgoCD Application for Bookinfo.
+#
+# Exported from the live cluster with `kubectl get application bookinfo -n argocd -o yaml`,
+# so it still carries server-set metadata (uid, resourceVersion, generation) and
+# a status: block recording the sync history during the experiment. Those parts
+# are ignored when the file is applied; the spec is what matters:
+#   - source:      this repository, HEAD, repository root only
+#   - destination: the in-cluster API server, namespace "default"
+#   - syncPolicy:  automated sync with prune and self-heal
+#
+# This file lives in a subdirectory, so ArgoCD itself does not sync it.
+# Apply it once by hand:  kubectl apply -f replication/argocd/application.yaml
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:

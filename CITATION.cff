@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite it as below."
+title: "The Impact of Istio Service Mesh on P99 Inter-Service Latency in GitOps Deployed Kubernetes Microservices Under Increasing Load: Replication Package"
+type: software
+authors:
+  - given-names: Ranjith Kanna
+    family-names: Nepolean
+    affiliation: National College of Ireland
+repository-code: "https://github.com/RanjithKDevops/bookinfo-gitops"
+license: Apache-2.0
+date-released: "2026-12-03"
+keywords:
+  - Istio
+  - service mesh
+  - GitOps
+  - ArgoCD
+  - Kubernetes
+  - tail latency
+  - P99
